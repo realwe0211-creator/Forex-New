@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ForexNeural">
+<meta name="theme-color" content="#00f5ff">
+<title>FOREX NEURAL — เส้นทางนักเทรด 2026</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --neon-cyan: #00f5ff;
+  --neon-pink: #ff006e;
+  --neon-yellow: #ffff00;
+  --neon-green: #39ff14;
+  --neon-purple: #bf00ff;
+  --dark-bg: #020408;
+  --dark-card: #050d14;
+  --dark-border: #0a1a2e;
+  --text-main: #c8e8ff;
+  --text-dim: #4a7a9b;
+  --grid-color: rgba(0,245,255,0.04);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html { height: 100%; }
+
+body {
+  background: var(--dark-bg);
+  color: var(--text-main);
+  font-family: 'Kanit', sans-serif;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  overflow-x: hidden;
+  padding-bottom: calc(70px + var(--safe-bottom));
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none; z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.07) 2px, rgba(0,0,0,0.07) 4px);
+  pointer-events: none; z-index: 1;
+}
+
+/* ─── HEADER ─── */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(2,4,8,0.97);
+  border-bottom: 1px solid rgba(0,245,255,0.4);
+  box-shadow: 0 0 20px rgba(0,245,255,0.15);
+  padding: calc(12px + var(--safe-top)) 16px 10px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.15rem; font-weight: 900;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan);
+  letter-spacing: 2px;
+  animation: glitch 5s infinite;
+}
+.logo span { color: var(--neon-pink); }
+
+@keyframes glitch {
+  0%,100% { text-shadow: 0 0 10px var(--neon-cyan); }
+  25% { text-shadow: -2px 0 var(--neon-pink), 2px 0 var(--neon-cyan); }
+  75% { text-shadow: 2px 0 var(--neon-pink), -2px 0 var(--neon-cyan); }
+}
+
+.hdr-right { display: flex; gap: 8px; align-items: center; }
+
+.stat-pill {
+  background: rgba(0,245,255,0.07);
+  border: 1px solid rgba(0,245,255,0.25);
+  border-radius: 4px; padding: 3px 9px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem; color: var(--neon-cyan);
+}
+.stat-pill .val { color: var(--neon-yellow); font-weight: bold; }
+
+/* ─── BOTTOM NAV ─── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(2,4,8,0.97);
+  border-top: 1px solid rgba(0,245,255,0.3);
+  display: flex;
+  padding-bottom: var(--safe-bottom);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 10px 0 8px; cursor: pointer; gap: 3px;
+  transition: all 0.2s; border: none; background: none; color: var(--text-dim);
+  font-family: 'Share Tech Mono', monospace; font-size: 0.55rem; letter-spacing: 1px;
+}
+.nav-item .nav-icon { font-size: 1.3rem; transition: all 0.2s; }
+.nav-item.active { color: var(--neon-cyan); }
+.nav-item.active .nav-icon { filter: drop-shadow(0 0 6px var(--neon-cyan)); transform: scale(1.15); }
+.nav-item:active { transform: scale(0.92); }
+
+/* ─── PAGES ─── */
+.page { display: none; position: relative; z-index: 2; }
+.page.active { display: block; }
+
+/* ─── HOME PAGE ─── */
+.hero {
+  text-align: center;
+  padding: 24px 16px 20px;
+}
+
+.hero-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem; color: var(--neon-pink);
+  letter-spacing: 4px; margin-bottom: 10px;
+  text-shadow: 0 0 8px var(--neon-pink);
+}
+
+.hero h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  font-weight: 900; line-height: 1.15; margin-bottom: 8px;
+  color: #fff; text-shadow: 0 0 15px rgba(0,245,255,0.4);
+}
+.hero h1 .acc1 { color: var(--neon-cyan); }
+.hero h1 .acc2 { color: var(--neon-pink); }
+
+.hero-sub {
+  font-size: 0.8rem; color: var(--text-dim);
+  max-width: 320px; margin: 0 auto 16px; line-height: 1.6;
+}
+
+/* Timer */
+.study-timer {
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px; font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem; color: var(--neon-green); margin-bottom: 16px;
+}
+.timer-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green);
+  animation: pulse 1s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+
+/* Level badge */
+.level-badge {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: rgba(0,245,255,0.05);
+  border: 1px solid rgba(0,245,255,0.3);
+  border-radius: 8px; padding: 10px 20px; margin-bottom: 18px;
+  font-family: 'Orbitron', monospace;
+}
+.level-num { font-size: 2rem; font-weight: 900; color: var(--neon-yellow); text-shadow: 0 0 15px var(--neon-yellow); }
+.level-label { font-size: 0.6rem; color: var(--text-dim); }
+.level-title { font-size: 0.85rem; color: var(--neon-cyan); }
+
+/* XP bar */
+.xp-global { max-width: 340px; margin: 0 auto; }
+.xp-header {
+  display: flex; justify-content: space-between;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.68rem; margin-bottom: 5px; color: var(--neon-cyan);
+}
+.xp-bar-wrap {
+  background: rgba(0,0,0,0.5); border: 1px solid rgba(0,245,255,0.15);
+  border-radius: 3px; height: 8px; overflow: hidden;
+}
+.xp-bar-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  box-shadow: 0 0 8px var(--neon-cyan);
+  transition: width 0.8s cubic-bezier(.25,.8,.25,1);
+  position: relative;
+}
+.xp-bar-fill::after {
+  content:''; position:absolute; right:0; top:0; bottom:0;
+  width:3px; background:white; box-shadow:0 0 6px white; border-radius:2px;
+}
+
+/* ─── STATS GRID ─── */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 10px; padding: 0 14px 20px;
+}
+.stat-card {
+  background: var(--dark-card); border: 1px solid var(--dark-border);
+  border-radius: 8px; padding: 14px; text-align: center;
+  transition: all 0.3s;
+}
+.stat-card:active { transform: scale(0.96); }
+.stat-card-val { font-family: 'Orbitron', monospace; font-size: 1.4rem; font-weight: 900; margin-bottom: 3px; }
+.stat-card-label { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; color: var(--text-dim); letter-spacing: 2px; }
+
+/* ─── QUEST PAGE ─── */
+.page-header {
+  padding: 16px 14px 8px;
+  font-family: 'Orbitron', monospace; font-size: 0.65rem;
+  letter-spacing: 4px; color: var(--neon-pink);
+  display: flex; align-items: center; gap: 8px;
+}
+.page-header::before, .page-header::after {
+  content:''; flex:1; height:1px;
+}
+.page-header::before { background: linear-gradient(90deg, rgba(255,0,110,0.4), transparent); }
+.page-header::after { background: linear-gradient(90deg, transparent, rgba(255,0,110,0.4)); }
+
+.quests-list { padding: 0 14px 10px; display: flex; flex-direction: column; gap: 10px; }
+
+.quest-card {
+  background: var(--dark-card); border: 1px solid var(--dark-border);
+  border-radius: 10px; overflow: hidden;
+  transition: all 0.25s; cursor: pointer;
+  position: relative;
+}
+.quest-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, transparent, var(--card-color, var(--neon-cyan)), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.quest-card:not(.locked):active { transform: scale(0.97); }
+.quest-card:not(.locked):hover::before { opacity: 1; }
+.quest-card:not(.locked):hover { border-color: var(--card-color, var(--neon-cyan)); }
+
+.quest-card.locked { opacity: 0.45; filter: grayscale(0.6); cursor: default; }
+.quest-card.completed .quest-header-inner { background: rgba(57,255,20,0.04); }
+
+.quest-header-inner {
+  padding: 13px 15px; border-bottom: 1px solid var(--dark-border);
+  display: flex; align-items: center; gap: 11px;
+}
+.quest-icon { font-size: 1.5rem; flex-shrink: 0; }
+.quest-meta { flex: 1; min-width: 0; }
+.quest-number { font-family:'Share Tech Mono',monospace; font-size:.6rem; color:var(--text-dim); letter-spacing:2px; }
+.quest-title { font-size:.9rem; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.quest-xp { font-family:'Share Tech Mono',monospace; font-size:.65rem; color:var(--neon-yellow); }
+
+.quest-badge {
+  padding: 3px 9px; border-radius:3px;
+  font-family:'Share Tech Mono',monospace; font-size:.6rem; font-weight:bold; letter-spacing:1px; flex-shrink:0;
+}
+.badge-available { background:rgba(0,245,255,.1); color:var(--neon-cyan); border:1px solid rgba(0,245,255,.3); }
+.badge-completed { background:rgba(57,255,20,.1); color:var(--neon-green); border:1px solid rgba(57,255,20,.3); }
+.badge-locked { background:rgba(255,255,255,.05); color:var(--text-dim); border:1px solid rgba(255,255,255,.1); }
+
+.quest-body { padding: 12px 15px; }
+.quest-desc { font-size:.78rem; color:var(--text-dim); line-height:1.55; margin-bottom:10px; }
+.quest-progress { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.mini-bar { flex:1; height:4px; background:rgba(255,255,255,.05); border-radius:3px; overflow:hidden; }
+.mini-bar-fill { height:100%; border-radius:3px; transition:width .8s ease; }
+.progress-text { font-family:'Share Tech Mono',monospace; font-size:.6rem; color:var(--text-dim); min-width:36px; text-align:right; }
+
+.btn-expand {
+  width:100%; background:rgba(0,245,255,.05); border:1px solid rgba(0,245,255,.18);
+  border-radius:4px; color:var(--neon-cyan); font-family:'Share Tech Mono',monospace;
+  font-size:.7rem; padding:8px; cursor:pointer; transition:all .2s; letter-spacing:2px;
+}
+.btn-expand:active { background:rgba(0,245,255,.12); }
+
+/* ─── MODAL (FULL SCREEN on mobile) ─── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.9); backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.modal-overlay.active { display: flex; flex-direction: column; }
+
+.modal {
+  background: var(--dark-card);
+  border-top: 1px solid var(--neon-cyan);
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  animation: slideUp .3s ease;
+  overflow: hidden;
+}
+@keyframes slideUp { from{transform:translateY(30px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+.modal-header {
+  padding: calc(14px + var(--safe-top)) 16px 12px;
+  border-bottom: 1px solid var(--dark-border);
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(0,245,255,0.03); flex-shrink: 0;
+}
+.modal-icon { font-size: 1.8rem; flex-shrink: 0; }
+.modal-title-wrap { flex: 1; min-width: 0; }
+.modal-quest-num { font-family:'Share Tech Mono',monospace; font-size:.6rem; color:var(--text-dim); letter-spacing:2px; }
+.modal-title { font-family:'Orbitron',monospace; font-size:.95rem; font-weight:700; color:#fff; }
+
+.modal-close {
+  background: none; border: 1px solid rgba(255,0,110,0.3);
+  color: var(--neon-pink); width:36px; height:36px; border-radius:5px;
+  cursor: pointer; font-size: 1rem; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.modal-close:active { background: rgba(255,0,110,0.1); }
+
+.modal-body {
+  flex: 1; overflow-y: auto; padding: 14px 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Video */
+.video-container {
+  background: #000; border-radius: 8px; overflow: hidden;
+  margin-bottom: 14px; border: 1px solid var(--dark-border);
+}
+.video-container iframe { width:100%; aspect-ratio:16/9; border:none; display:block; }
+.video-placeholder {
+  aspect-ratio:16/9; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  background:rgba(0,245,255,.03); color:var(--text-dim);
+  font-family:'Share Tech Mono',monospace; font-size:.75rem; gap:10px; cursor:pointer;
+}
+.play-btn {
+  width:56px; height:56px; border:2px solid var(--neon-cyan); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.4rem; color:var(--neon-cyan); box-shadow:0 0 20px rgba(0,245,255,.3);
+}
+
+.current-video-title {
+  font-family:'Share Tech Mono',monospace; font-size:.68rem; color:var(--neon-cyan);
+  margin-bottom:10px; padding:6px 10px; background:rgba(0,245,255,.05);
+  border-left:2px solid var(--neon-cyan); border-radius:0 4px 4px 0;
+}
+
+/* Lessons */
+.lesson-list { list-style:none; margin-bottom:14px; }
+.lesson-item {
+  display:flex; align-items:center; gap:11px;
+  padding:11px 6px; border-bottom:1px solid rgba(255,255,255,.04);
+  cursor:pointer; transition:all .2s; border-radius:4px;
+}
+.lesson-item:active { background:rgba(0,245,255,.04); }
+.lesson-check {
+  width:22px; height:22px; border:1px solid rgba(0,245,255,.3);
+  border-radius:3px; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; font-size:.7rem; transition:all .2s;
+}
+.lesson-check.done { background:var(--neon-green); border-color:var(--neon-green); box-shadow:0 0 8px rgba(57,255,20,.5); }
+.lesson-info { flex:1; min-width:0; }
+.lesson-name { font-size:.84rem; color:var(--text-main); margin-bottom:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lesson-channel { font-family:'Share Tech Mono',monospace; font-size:.62rem; color:var(--text-dim); }
+.lesson-duration { font-family:'Share Tech Mono',monospace; font-size:.68rem; color:var(--neon-yellow); flex-shrink:0; }
+
+.modal-complete-btn {
+  width:100%;
+  background:linear-gradient(135deg,rgba(0,245,255,.1),rgba(191,0,255,.1));
+  border:1px solid var(--neon-cyan); color:var(--neon-cyan);
+  font-family:'Orbitron',monospace; font-size:.75rem;
+  padding:14px; border-radius:6px; cursor:pointer; letter-spacing:3px;
+  transition:all .3s; margin-top:14px; margin-bottom:8px;
+}
+.modal-complete-btn:active { background:linear-gradient(135deg,rgba(0,245,255,.2),rgba(191,0,255,.2)); box-shadow:0 0 20px rgba(0,245,255,.3); }
+
+/* ─── XP POPUP ─── */
+.xp-popup {
+  position:fixed; top:90px; right:20px; z-index:9999;
+  font-family:'Orbitron',monospace; font-size:1.1rem;
+  color:var(--neon-yellow); text-shadow:0 0 15px var(--neon-yellow);
+  animation:xpFloat 2s forwards; pointer-events:none;
+}
+@keyframes xpFloat {
+  0%{opacity:0;transform:translateY(0)} 20%{opacity:1} 80%{opacity:1} 100%{opacity:0;transform:translateY(-50px)}
+}
+
+/* ─── PROFILE PAGE ─── */
+.profile-page { padding: 14px; }
+.profile-header {
+  text-align:center; padding:24px 16px;
+  background:var(--dark-card); border:1px solid var(--dark-border);
+  border-radius:12px; margin-bottom:14px;
+}
+.profile-avatar {
+  width:80px; height:80px; border-radius:50%;
+  border:3px solid var(--neon-cyan);
+  box-shadow:0 0 20px rgba(0,245,255,.4);
+  background:linear-gradient(135deg,rgba(0,245,255,.1),rgba(191,0,255,.1));
+  display:flex; align-items:center; justify-content:center;
+  font-size:2rem; margin:0 auto 14px;
+}
+.profile-name { font-family:'Orbitron',monospace; font-size:1.1rem; color:var(--neon-cyan); margin-bottom:4px; }
+.profile-rank { font-family:'Share Tech Mono',monospace; font-size:.7rem; color:var(--text-dim); }
+
+.achievement-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px; }
+.achievement {
+  background:var(--dark-card); border:1px solid var(--dark-border);
+  border-radius:8px; padding:12px 8px; text-align:center;
+  font-size:1.4rem; transition:all .3s;
+}
+.achievement.unlocked { border-color:rgba(255,215,0,.3); box-shadow:0 0 10px rgba(255,215,0,.1); }
+.achievement.locked { filter:grayscale(1); opacity:.4; }
+.achievement-label { font-family:'Share Tech Mono',monospace; font-size:.55rem; color:var(--text-dim); margin-top:5px; letter-spacing:1px; }
+
+.section-subtitle { font-family:'Share Tech Mono',monospace; font-size:.65rem; color:var(--neon-pink); letter-spacing:3px; margin:16px 0 10px; }
+
+.progress-list { display:flex; flex-direction:column; gap:8px; }
+.progress-item { background:var(--dark-card); border:1px solid var(--dark-border); border-radius:8px; padding:12px; }
+.progress-item-header { display:flex; justify-content:space-between; margin-bottom:7px; }
+.progress-item-name { font-size:.82rem; color:var(--text-main); }
+.progress-item-val { font-family:'Share Tech Mono',monospace; font-size:.72rem; color:var(--neon-yellow); }
+.prog-bar { height:5px; background:rgba(255,255,255,.05); border-radius:3px; overflow:hidden; }
+.prog-bar-fill { height:100%; border-radius:3px; transition:width 1s ease; }
+
+/* ─── INSTALL BANNER ─── */
+.install-banner {
+  position:fixed; bottom:calc(70px + var(--safe-bottom)); left:10px; right:10px; z-index:150;
+  background:rgba(5,13,20,.96); border:1px solid var(--neon-cyan);
+  border-radius:10px; padding:14px 16px;
+  display:flex; align-items:center; gap:12px;
+  box-shadow:0 0 20px rgba(0,245,255,.2);
+  backdrop-filter:blur(8px);
+  animation: slideUp .4s ease;
+  display: none;
+}
+.install-banner.show { display: flex; }
+.install-icon { font-size:2rem; flex-shrink:0; }
+.install-text { flex:1; }
+.install-title { font-size:.85rem; font-weight:700; color:#fff; margin-bottom:2px; }
+.install-sub { font-size:.72rem; color:var(--text-dim); }
+.install-btn {
+  background:var(--neon-cyan); color:#000; border:none;
+  font-family:'Orbitron',monospace; font-size:.65rem; font-weight:700;
+  padding:8px 14px; border-radius:5px; cursor:pointer; letter-spacing:1px; flex-shrink:0;
+}
+.install-close {
+  background:none; border:none; color:var(--text-dim); font-size:1.1rem; cursor:pointer; flex-shrink:0;
+}
+
+/* ─── IOS INSTALL GUIDE ─── */
+.ios-guide {
+  position:fixed; inset:0; z-index:2000;
+  background:rgba(0,0,0,.92); backdrop-filter:blur(8px);
+  display:none; align-items:flex-end; justify-content:center;
+}
+.ios-guide.show { display:flex; }
+.ios-guide-box {
+  background:var(--dark-card); border:1px solid var(--neon-cyan);
+  border-radius:16px 16px 0 0; width:100%; padding:24px 20px;
+  padding-bottom:calc(24px + var(--safe-bottom));
+  animation:slideUp .3s ease;
+}
+.ios-guide-title { font-family:'Orbitron',monospace; font-size:1rem; color:var(--neon-cyan); margin-bottom:6px; text-align:center; }
+.ios-guide-sub { font-size:.8rem; color:var(--text-dim); text-align:center; margin-bottom:20px; }
+.ios-step { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.05); }
+.ios-step-num { width:28px; height:28px; border-radius:50%; background:rgba(0,245,255,.1); border:1px solid var(--neon-cyan); display:flex; align-items:center; justify-content:center; font-family:'Orbitron',monospace; font-size:.75rem; color:var(--neon-cyan); flex-shrink:0; }
+.ios-step-text { font-size:.82rem; color:var(--text-main); }
+.ios-step-text span { color:var(--neon-cyan); }
+.ios-close-btn { width:100%; margin-top:18px; background:rgba(0,245,255,.1); border:1px solid var(--neon-cyan); color:var(--neon-cyan); font-family:'Orbitron',monospace; font-size:.8rem; padding:13px; border-radius:8px; cursor:pointer; letter-spacing:2px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">FOREX<span>NEURAL</span></div>
+  <div class="hdr-right">
+    <div class="stat-pill">LVL <span class="val" id="hdr-level">1</span></div>
+    <div class="stat-pill">XP <span class="val" id="hdr-xp">0</span></div>
+    <div class="stat-pill">✅ <span class="val" id="hdr-done">0/8</span></div>
+  </div>
+</header>
+
+<!-- PAGES -->
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-tag">// TRADER NEURAL PATH 2026 //</div>
+    <h1>เส้นทาง<span class="acc1">นักเทรด</span><br><span class="acc2">ทอง XAUUSD</span></h1>
+    <p class="hero-sub">คอร์สเรียน Forex & Gold แบบ RPG สำหรับคนไทย เรียนจากศูนย์ถึงมืออาชีพ</p>
+
+    <div class="study-timer">
+      <div class="timer-dot"></div>
+      SESSION: <strong id="session-timer">00:00:00</strong>
+    </div>
+
+    <div class="level-badge">
+      <div>
+        <div class="level-label">RANK</div>
+        <div class="level-num" id="level-num">1</div>
+      </div>
+      <div>
+        <div class="level-label">STATUS</div>
+        <div class="level-title" id="level-title">NEWBIE</div>
+      </div>
+    </div>
+
+    <div class="xp-global">
+      <div class="xp-header">
+        <span id="xp-label">XP: 0 / 200</span>
+        <span id="xp-pct">0%</span>
+      </div>
+      <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xp-bar" style="width:0%"></div></div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-card-val" style="color:var(--neon-cyan)" id="stat-xp">0</div>
+      <div class="stat-card-label">TOTAL XP</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-val" style="color:var(--neon-green)" id="stat-done">0</div>
+      <div class="stat-card-label">QUESTS DONE</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-val" style="color:var(--neon-yellow)" id="stat-videos">0</div>
+      <div class="stat-card-label">VIDEOS</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-val" style="color:var(--neon-pink)" id="stat-hours">0h 0m</div>
+      <div class="stat-card-label">STUDY TIME</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTS -->
+<div class="page" id="page-quests">
+  <div class="page-header">// QUEST MAP — NEURAL PATH //</div>
+  <div class="quests-list" id="quest-grid"></div>
+</div>
+
+<!-- PROFILE -->
+<div class="page" id="page-profile">
+  <div class="profile-page">
+    <div class="profile-header">
+      <div class="profile-avatar">⚡</div>
+      <div class="profile-name" id="profile-name">TRADER_01</div>
+      <div class="profile-rank" id="profile-rank">// RANK: NEWBIE TRADER //</div>
+      <div class="xp-global" style="margin-top:14px">
+        <div class="xp-header">
+          <span id="prof-xp-label">XP: 0 / 200</span>
+          <span id="prof-xp-pct">0%</span>
+        </div>
+        <div class="xp-bar-wrap"><div class="xp-bar-fill" id="prof-xp-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="section-subtitle">ACHIEVEMENTS</div>
+    <div class="achievement-grid" id="achievement-grid"></div>
+
+    <div class="section-subtitle">QUEST PROGRESS</div>
+    <div class="progress-list" id="progress-list"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home" onclick="switchPage('home',this)">
+    <span class="nav-icon">🏠</span>HOME
+  </button>
+  <button class="nav-item" data-page="quests" onclick="switchPage('quests',this)">
+    <span class="nav-icon">⚔️</span>QUESTS
+  </button>
+  <button class="nav-item" data-page="profile" onclick="switchPage('profile',this)">
+    <span class="nav-icon">👤</span>PROFILE
+  </button>
+</nav>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-icon" id="modal-icon">📡</div>
+      <div class="modal-title-wrap">
+        <div class="modal-quest-num" id="modal-quest-num">QUEST 01</div>
+        <div class="modal-title" id="modal-title">LOADING...</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- IOS INSTALL GUIDE -->
+<div class="ios-guide" id="ios-guide">
+  <div class="ios-guide-box">
+    <div class="ios-guide-title">📲 ติดตั้งแอพบน iPhone</div>
+    <div class="ios-guide-sub">เพิ่มลงหน้าจอหลักของคุณ เพื่อใช้งานเหมือนแอพจริง</div>
+    <div class="ios-step">
+      <div class="ios-step-num">1</div>
+      <div class="ios-step-text">แตะปุ่ม <span>⬆️ Share</span> ที่ด้านล่างของ Safari</div>
+    </div>
+    <div class="ios-step">
+      <div class="ios-step-num">2</div>
+      <div class="ios-step-text">เลือก <span>"Add to Home Screen"</span> หรือ <span>"เพิ่มลงหน้าจอหลัก"</span></div>
+    </div>
+    <div class="ios-step">
+      <div class="ios-step-num">3</div>
+      <div class="ios-step-text">กด <span>"Add"</span> เพื่อยืนยัน — แอพจะปรากฏบนหน้าจอหลัก ✅</div>
+    </div>
+    <button class="ios-close-btn" onclick="document.getElementById('ios-guide').classList.remove('show')">GOT IT — ปิด</button>
+  </div>
+</div>
+
+<!-- INSTALL BANNER -->
+<div class="install-banner" id="install-banner">
+  <div class="install-icon">📲</div>
+  <div class="install-text">
+    <div class="install-title">ติดตั้ง ForexNeural</div>
+    <div class="install-sub">เพิ่มลงหน้าจอหลัก — ใช้งาน offline ได้</div>
+  </div>
+  <button class="install-btn" id="install-btn">INSTALL</button>
+  <button class="install-close" onclick="dismissInstall()">✕</button>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const QUESTS = [
+  {
+    id: 1, icon: '📡', color: '#00f5ff', rgb: '0,245,255',
+    title: 'รู้จัก Forex คืออะไร', xp: 150,
+    desc: 'เริ่มต้นทำความรู้จักตลาด Forex พื้นฐานที่ทุกคนต้องรู้ก่อนเทรด',
+    lessons: [
+      { name: 'Forex 101 สอนตั้งแต่พื้นฐานจนเทรดเป็น', ch: 'YouTube TH', dur: '—', vid: 'SZKCrLibzHw' },
+      { name: 'สอนมือใหม่เทรด Forex ไม่รู้อะไรเลยก็ดูได้', ch: 'YouTube TH', dur: '—', vid: 'serl1IIYOSc' },
+      { name: 'เทรด FOREX สำหรับมือใหม่ (ชั่วโมงเดียวจบ)', ch: 'YouTube TH', dur: '—', vid: 'RZVrIRMj23s' },
+    ]
+  },
+  {
+    id: 2, icon: '📊', color: '#bf00ff', rgb: '191,0,255',
+    title: 'อ่าน Candlestick ให้เป็น', xp: 200,
+    desc: 'เรียนรู้แท่งเทียนรูปแบบต่างๆ และความหมายของแต่ละแท่ง',
+    lessons: [
+      { name: 'สอนเทรด Forex พื้นฐาน EP.1 เริ่มจาก 0', ch: 'YouTube TH', dur: '—', vid: '44-4HFGoIVI' },
+      { name: 'Forex 101 พื้นฐานจนเทรดเป็น (ต่อ)', ch: 'YouTube TH', dur: '—', vid: 'SZKCrLibzHw' },
+      { name: 'มือใหม่เทรด Forex อัปเดต 2024', ch: 'YouTube TH', dur: '—', vid: 'serl1IIYOSc' },
+    ]
+  },
+  {
+    id: 3, icon: '📉', color: '#ff006e', rgb: '255,0,110',
+    title: 'Support & Resistance', xp: 250,
+    desc: 'วิธีหาแนวรับแนวต้านที่แม่นยำ รากฐานสำคัญของการวิเคราะห์กราฟ',
+    lessons: [
+      { name: 'เทรด FOREX มือใหม่ชั่วโมงเดียวจบ', ch: 'YouTube TH', dur: '—', vid: 'RZVrIRMj23s' },
+      { name: 'สอนเทรด Forex EP.1 พื้นฐาน', ch: 'YouTube TH', dur: '—', vid: '44-4HFGoIVI' },
+      { name: 'Forex 101 ฉบับมือใหม่', ch: 'YouTube TH', dur: '—', vid: 'VaaR8YUNTrI' },
+    ]
+  },
+  {
+    id: 4, icon: '📈', color: '#39ff14', rgb: '57,255,20',
+    title: 'Trend & Price Action', xp: 300,
+    desc: 'อ่าน Trend ออก และใช้ Price Action เทรดโดยไม่ต้องพึ่ง Indicator',
+    lessons: [
+      { name: 'Forex 101 สอนตั้งแต่พื้นฐาน', ch: 'YouTube TH', dur: '—', vid: 'SZKCrLibzHw' },
+      { name: 'มือใหม่เทรด Forex ไม่รู้อะไรก็ดูได้', ch: 'YouTube TH', dur: '—', vid: 'serl1IIYOSc' },
+      { name: 'เทรด FOREX ชั่วโมงเดียวจบ', ch: 'YouTube TH', dur: '—', vid: 'RZVrIRMj23s' },
+    ]
+  },
+  {
+    id: 5, icon: '🧮', color: '#ffff00', rgb: '255,255,0',
+    title: 'Risk Management พื้นฐาน', xp: 350,
+    desc: 'หัวใจของการเทรดระยะยาว ไม่มีสิ่งนี้ เงินหมดแน่นอน',
+    lessons: [
+      { name: 'สอนเทรด Forex พื้นฐาน EP.1', ch: 'YouTube TH', dur: '—', vid: '44-4HFGoIVI' },
+      { name: 'Forex 101 จนเทรดเป็น', ch: 'YouTube TH', dur: '—', vid: 'SZKCrLibzHw' },
+      { name: 'มือใหม่ Forex 2024', ch: 'YouTube TH', dur: '—', vid: 'serl1IIYOSc' },
+    ]
+  },
+  {
+    id: 6, icon: '🥇', color: '#ffd700', rgb: '255,215,0',
+    title: 'XAUUSD Gold Trading', xp: 400,
+    desc: 'เจาะลึกการเทรดทอง XAUUSD ที่มีความผันผวนสูง กำไรสูง',
+    lessons: [
+      { name: 'เทรด FOREX มือใหม่ชั่วโมงเดียวจบ', ch: 'YouTube TH', dur: '—', vid: 'RZVrIRMj23s' },
+      { name: 'Forex 101 ฉบับสมบูรณ์', ch: 'YouTube TH', dur: '—', vid: 'VaaR8YUNTrI' },
+      { name: 'สอนเทรด Forex EP.1', ch: 'YouTube TH', dur: '—', vid: '44-4HFGoIVI' },
+    ]
+  },
+  {
+    id: 7, icon: '⚙️', color: '#00f5ff', rgb: '0,245,255',
+    title: 'Indicator ที่ต้องรู้', xp: 300,
+    desc: 'EMA, RSI, MACD ใช้งานอย่างถูกต้องและผสมกันอย่างมีประสิทธิภาพ',
+    lessons: [
+      { name: 'Forex 101 พื้นฐานจนเทรดเป็น', ch: 'YouTube TH', dur: '—', vid: 'SZKCrLibzHw' },
+      { name: 'มือใหม่เทรด Forex 2024', ch: 'YouTube TH', dur: '—', vid: 'serl1IIYOSc' },
+      { name: 'เทรด FOREX ชั่วโมงเดียวจบ', ch: 'YouTube TH', dur: '—', vid: 'RZVrIRMj23s' },
+    ]
+  },
+  {
+    id: 8, icon: '🏆', color: '#ff006e', rgb: '255,0,110',
+    title: 'Trading Psychology', xp: 500,
+    desc: 'จิตวิทยาการเทรด — สาเหตุที่ 90% ของนักเทรดล้มเหลว',
+    lessons: [
+      { name: 'Forex 101 ฉบับสมบูรณ์', ch: 'YouTube TH', dur: '—', vid: 'VaaR8YUNTrI' },
+      { name: 'สอนเทรด Forex พื้นฐาน EP.1', ch: 'YouTube TH', dur: '—', vid: '44-4HFGoIVI' },
+      { name: 'Forex 101 จนเทรดเป็น', ch: 'YouTube TH', dur: '—', vid: 'SZKCrLibzHw' },
+    ]
+  }
+];
+
+const LEVELS = [
+  {min:0, max:200, title:'NEWBIE', rank:'NEWBIE TRADER'},
+  {min:200, max:500, title:'CADET', rank:'CADET TRADER'},
+  {min:500, max:900, title:'JUNIOR', rank:'JUNIOR ANALYST'},
+  {min:900, max:1400, title:'TRADER', rank:'FOREX TRADER'},
+  {min:1400, max:2000, title:'SENIOR', rank:'SENIOR TRADER'},
+  {min:2000, max:2800, title:'EXPERT', rank:'EXPERT ANALYST'},
+  {min:2800, max:9999, title:'MASTER', rank:'GOLD MASTER'},
+];
+
+const ACHIEVEMENTS = [
+  { id:'first_quest', icon:'⚡', label:'FIRST QUEST', check: s => s.completedQuests.length >= 1 },
+  { id:'half_way', icon:'🔥', label:'HALF WAY', check: s => s.completedQuests.length >= 4 },
+  { id:'all_done', icon:'🏆', label:'COMPLETED', check: s => s.completedQuests.length >= 8 },
+  { id:'xp_500', icon:'💎', label:'500 XP', check: s => s.totalXP >= 500 },
+  { id:'xp_1000', icon:'👑', label:'1000 XP', check: s => s.totalXP >= 1000 },
+  { id:'watcher', icon:'📺', label:'10 VIDEOS', check: s => s.watchedLessons.length >= 10 },
+];
+
+// ─── STATE ────────────────────────────────────────────────────────────────
+let state = {
+  totalXP: 0,
+  completedQuests: [],
+  watchedLessons: [],
+  studySeconds: 0,
+  sessionStart: Date.now(),
+  currentModal: null,
+  currentVideo: null,
+};
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('forexneural_state');
+    if (s) state = {...state, ...JSON.parse(s)};
+  } catch(e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem('forexneural_state', JSON.stringify(state)); } catch(e) {}
+}
+
+// ─── LEVEL SYSTEM ─────────────────────────────────────────────────────────
+function getLevel() {
+  for (let i = LEVELS.length - 1; i >= 0; i--) {
+    if (state.totalXP >= LEVELS[i].min) return { level: i + 1, ...LEVELS[i] };
+  }
+  return { level: 1, ...LEVELS[0] };
+}
+
+// ─── UI UPDATE ────────────────────────────────────────────────────────────
+function updateUI() {
+  const lv = getLevel();
+  const pct = Math.min(100, Math.round((state.totalXP - lv.min) / (lv.max - lv.min) * 100));
+
+  document.getElementById('hdr-level').textContent = lv.level;
+  document.getElementById('hdr-xp').textContent = state.totalXP;
+  document.getElementById('hdr-done').textContent = `${state.completedQuests.length}/${QUESTS.length}`;
+
+  document.getElementById('level-num').textContent = lv.level;
+  document.getElementById('level-title').textContent = lv.title;
+  document.getElementById('xp-label').textContent = `XP: ${state.totalXP} / ${lv.max}`;
+  document.getElementById('xp-pct').textContent = `${pct}%`;
+  document.getElementById('xp-bar').style.width = pct + '%';
+
+  document.getElementById('stat-xp').textContent = state.totalXP;
+  document.getElementById('stat-done').textContent = state.completedQuests.length;
+  document.getElementById('stat-videos').textContent = state.watchedLessons.length;
+  const totalMins = Math.floor(state.studySeconds / 60);
+  document.getElementById('stat-hours').textContent = `${Math.floor(totalMins/60)}h ${totalMins%60}m`;
+
+  document.getElementById('profile-name').textContent = `TRADER_${String(lv.level).padStart(2,'0')}`;
+  document.getElementById('profile-rank').textContent = `// RANK: ${lv.rank} //`;
+  document.getElementById('prof-xp-label').textContent = `XP: ${state.totalXP} / ${lv.max}`;
+  document.getElementById('prof-xp-pct').textContent = `${pct}%`;
+  document.getElementById('prof-xp-bar').style.width = pct + '%';
+
+  renderAchievements();
+  renderProgressList();
+}
+
+// ─── QUEST CARDS ──────────────────────────────────────────────────────────
+function renderQuests() {
+  const grid = document.getElementById('quest-grid');
+  grid.innerHTML = '';
+
+  QUESTS.forEach((q, i) => {
+    const done = state.completedQuests.includes(q.id);
+    const locked = i > 0 && !state.completedQuests.includes(QUESTS[i-1].id);
+    const watched = q.lessons.filter((_,li) => state.watchedLessons.includes(`${q.id}-${li}`)).length;
+    const pct = Math.round(watched / q.lessons.length * 100);
+    const status = done ? 'completed' : locked ? 'locked' : 'available';
+    const badgeClass = done ? 'badge-completed' : locked ? 'badge-locked' : 'badge-available';
+    const badgeText = done ? 'DONE' : locked ? 'LOCKED' : 'OPEN';
+
+    const card = document.createElement('div');
+    card.className = `quest-card ${done ? 'completed' : ''} ${locked ? 'locked' : ''}`;
+    card.style.setProperty('--card-color', q.color);
+    card.style.setProperty('--card-rgb', q.rgb);
+
+    card.innerHTML = `
+      <div class="quest-header-inner">
+        <div class="quest-icon">${q.icon}</div>
+        <div class="quest-meta">
+          <div class="quest-number">QUEST ${String(q.id).padStart(2,'0')}</div>
+          <div class="quest-title">${q.title}</div>
+          <div class="quest-xp">+${q.xp} XP</div>
+        </div>
+        <div class="quest-badge ${badgeClass}">${badgeText}</div>
+      </div>
+      <div class="quest-body">
+        <div class="quest-desc">${q.desc}</div>
+        <div class="quest-progress">
+          <div class="mini-bar">
+            <div class="mini-bar-fill" style="width:${pct}%;background:${q.color};box-shadow:0 0 6px ${q.color}"></div>
+          </div>
+          <div class="progress-text">${watched}/${q.lessons.length}</div>
+        </div>
+        ${!locked ? `<button class="btn-expand" onclick="openModal(${q.id})">${done ? '▶ REPLAY QUEST' : '▶ START QUEST'}</button>` : ''}
+      </div>
+    `;
+
+    if (!locked) card.addEventListener('click', e => {
+      if (!e.target.classList.contains('btn-expand')) openModal(q.id);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+// ─── MODAL ────────────────────────────────────────────────────────────────
+function openModal(questId) {
+  const q = QUESTS.find(q => q.id === questId);
+  if (!q) return;
+  state.currentModal = questId;
+
+  document.getElementById('modal-icon').textContent = q.icon;
+  document.getElementById('modal-quest-num').textContent = `QUEST ${String(q.id).padStart(2,'0')}`;
+  document.getElementById('modal-title').textContent = q.title;
+
+  const body = document.getElementById('modal-body');
+  body.innerHTML = '';
+
+  // Video container
+  const vidDiv = document.createElement('div');
+  vidDiv.className = 'video-container';
+  vidDiv.id = 'video-container';
+  vidDiv.innerHTML = `<div class="video-placeholder" id="vid-placeholder"><div class="play-btn">▶</div><span>เลือกบทเรียนด้านล่างเพื่อดูวิดีโอ</span></div>`;
+  body.appendChild(vidDiv);
+
+  const titleDiv = document.createElement('div');
+  titleDiv.className = 'current-video-title';
+  titleDiv.id = 'current-video-title';
+  titleDiv.style.display = 'none';
+  body.appendChild(titleDiv);
+
+  // Lessons
+  const ul = document.createElement('ul');
+  ul.className = 'lesson-list';
+
+  q.lessons.forEach((lesson, li) => {
+    const key = `${q.id}-${li}`;
+    const done = state.watchedLessons.includes(key);
+    const item = document.createElement('li');
+    item.className = 'lesson-item';
+    item.innerHTML = `
+      <div class="lesson-check ${done ? 'done' : ''}">${done ? '✓' : ''}</div>
+      <div class="lesson-info">
+        <div class="lesson-name">${lesson.name}</div>
+        <div class="lesson-channel">${lesson.ch}</div>
+      </div>
+      <div class="lesson-duration">${lesson.dur}</div>
+    `;
+    item.addEventListener('click', () => playLesson(q, lesson, li, item));
+    ul.appendChild(item);
+  });
+
+  body.appendChild(ul);
+
+  const allDone = q.lessons.every((_,li) => state.watchedLessons.includes(`${q.id}-${li}`));
+  const btn = document.createElement('button');
+  btn.className = 'modal-complete-btn';
+  btn.id = 'complete-btn';
+  btn.textContent = state.completedQuests.includes(q.id) ? '✅ QUEST COMPLETED' : '✅ MARK QUEST COMPLETE';
+  btn.disabled = state.completedQuests.includes(q.id);
+  if (state.completedQuests.includes(q.id)) btn.style.opacity = '0.6';
+  btn.addEventListener('click', () => completeQuest(q));
+  body.appendChild(btn);
+
+  document.getElementById('modal-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function playLesson(q, lesson, li, itemEl) {
+  const key = `${q.id}-${li}`;
+  const container = document.getElementById('video-container');
+  const titleDiv = document.getElementById('current-video-title');
+
+  container.innerHTML = `<iframe src="https://www.youtube.com/embed/${lesson.vid}?autoplay=1&rel=0" allow="autoplay;encrypted-media" allowfullscreen></iframe>`;
+  titleDiv.textContent = `▶ ${lesson.name}`;
+  titleDiv.style.display = 'block';
+
+  if (!state.watchedLessons.includes(key)) {
+    state.watchedLessons.push(key);
+    saveState();
+    itemEl.querySelector('.lesson-check').className = 'lesson-check done';
+    itemEl.querySelector('.lesson-check').textContent = '✓';
+    updateUI();
+    renderQuests();
+    showXPPopup('+10 XP VIDEO');
+  }
+}
+
+function completeQuest(q) {
+  if (state.completedQuests.includes(q.id)) return;
+  state.completedQuests.push(q.id);
+  state.totalXP += q.xp;
+  saveState();
+  closeModal();
+  updateUI();
+  renderQuests();
+  showXPPopup(`+${q.xp} XP`);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+  document.getElementById('video-container') && (document.getElementById('video-container').innerHTML = '');
+  state.currentModal = null;
+}
+
+// ─── XP POPUP ─────────────────────────────────────────────────────────────
+function showXPPopup(text) {
+  const el = document.createElement('div');
+  el.className = 'xp-popup';
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2000);
+}
+
+// ─── ACHIEVEMENTS ─────────────────────────────────────────────────────────
+function renderAchievements() {
+  const grid = document.getElementById('achievement-grid');
+  grid.innerHTML = '';
+  ACHIEVEMENTS.forEach(a => {
+    const unlocked = a.check(state);
+    const div = document.createElement('div');
+    div.className = `achievement ${unlocked ? 'unlocked' : 'locked'}`;
+    div.innerHTML = `${a.icon}<div class="achievement-label">${a.label}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+function renderProgressList() {
+  const list = document.getElementById('progress-list');
+  list.innerHTML = '';
+  QUESTS.forEach(q => {
+    const done = state.completedQuests.includes(q.id);
+    const watched = q.lessons.filter((_,li) => state.watchedLessons.includes(`${q.id}-${li}`)).length;
+    const pct = Math.round(watched / q.lessons.length * 100);
+    const div = document.createElement('div');
+    div.className = 'progress-item';
+    div.innerHTML = `
+      <div class="progress-item-header">
+        <div class="progress-item-name">${q.icon} ${q.title}</div>
+        <div class="progress-item-val">${done ? 'DONE ✅' : pct + '%'}</div>
+      </div>
+      <div class="prog-bar">
+        <div class="prog-bar-fill" style="width:${done?100:pct}%;background:${q.color}"></div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+// ─── NAVIGATION ───────────────────────────────────────────────────────────
+function switchPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(`page-${name}`).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'quests') renderQuests();
+  if (name === 'profile') { renderAchievements(); renderProgressList(); }
+}
+
+// ─── TIMER ────────────────────────────────────────────────────────────────
+function fmt(s) {
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+setInterval(() => {
+  const sessionSecs = Math.floor((Date.now() - state.sessionStart) / 1000);
+  state.studySeconds++;
+  document.getElementById('session-timer').textContent = fmt(sessionSecs);
+  if (state.studySeconds % 60 === 0) saveState();
+}, 1000);
+
+// ─── PWA / INSTALL ────────────────────────────────────────────────────────
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const shown = localStorage.getItem('install_dismissed');
+  if (!shown) {
+    setTimeout(() => document.getElementById('install-banner').classList.add('show'), 2000);
+  }
+});
+
+document.getElementById('install-btn').addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById('install-banner').classList.remove('show');
+    if (outcome === 'accepted') showXPPopup('🎉 APP INSTALLED!');
+  } else {
+    // iOS
+    document.getElementById('ios-guide').classList.add('show');
+  }
+});
+
+function dismissInstall() {
+  document.getElementById('install-banner').classList.remove('show');
+  localStorage.setItem('install_dismissed', '1');
+}
+
+// Check if iOS Safari (no beforeinstallprompt)
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+
+if (isIOS && !isStandalone) {
+  const shown = localStorage.getItem('install_dismissed');
+  if (!shown) {
+    setTimeout(() => {
+      const banner = document.getElementById('install-banner');
+      banner.querySelector('.install-btn').textContent = 'HOW TO';
+      banner.classList.add('show');
+    }, 2000);
+  }
+}
+
+// Register service worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────
+loadState();
+updateUI();
+renderQuests();
+</script>
+</body>
+</html>
